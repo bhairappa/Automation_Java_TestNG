@@ -18,7 +18,8 @@ import org.testng.annotations.Parameters;
         },
         plugin = {
                 "pretty",
-                "html:target/cucumber-report.html"
+                "html:target/cucumber-report.html",
+                "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
         },
 //        tags = "@recent",
         monochrome = true

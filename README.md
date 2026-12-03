@@ -9,8 +9,8 @@ Google Chrome and/or Microsoft Edge installed
 Getting Started & Execution
 1. Clone the Repository
 Bash
-git clone [https://github.com/](https://github.com/)<bhairappa>/<Automation_Java_TestNG>.git
-cd <your-repo-name>
+git clone [https://github.com/bhairappa/Automation_Java_TestNG](https://github.com/bhairappa/Automation_Java_TestNG)
+cd <Automation_Java_TestNG>
 
 2.Run Tests via Maven CLI
 
