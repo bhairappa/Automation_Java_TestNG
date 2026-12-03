@@ -1,3 +1,7 @@
-/target/
-/bin/
-/configuration.properties
+target/
+bin/
+test-output/
+**/config.properties
+.settings/
+.classpath
+.project
