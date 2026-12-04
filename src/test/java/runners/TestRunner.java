@@ -19,9 +19,10 @@ import org.testng.annotations.Parameters;
         plugin = {
                 "pretty",
                 "html:target/cucumber-report.html",
-                "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:"
+                "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
+                "rerun:target/failed_scenarios.txt"
         },
-//        tags = "@recent",
+        tags = "@recent",
         monochrome = true
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
