@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
@@ -176,5 +177,23 @@ public class BasePage {
             tableData.add(rowMap);
         }
         return tableData;
+    }
+    public String getCurrentWindowHandle() {
+        return driver.getWindowHandle();
+    }
+
+    public void switchToChildWindow(String parentWindowHandle) {
+        wait.until(ExpectedConditions.numberOfWindowsToBe(2));
+        Set<String> allWindows = driver.getWindowHandles();
+        for (String windowHandle : allWindows) {
+            if (!windowHandle.equals(parentWindowHandle)) {
+                driver.switchTo().window(windowHandle);
+                break;
+            }
+        }
+    }
+    public void closeChildAndSwitchToParent(String parentWindowHandle) {
+        driver.close(); // Closes only the active child tab
+        driver.switchTo().window(parentWindowHandle);
     }
 }

@@ -7,6 +7,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.PageFactory;
+import org.openqa.selenium.support.ui.ExpectedConditions;
 
 import base.BasePage;
 
@@ -106,4 +107,24 @@ public class DashboardPage extends BasePage {
         );
         return areDisplayed(leaveElements, leaveElements.size());
     }
+    @FindBy(xpath = "//a[contains(@href,'orangehrm.com')]")
+    private WebElement orangeHrmFooterLink;
+
+    private String parentWindowHandle;
+
+    public void clickOrangeHrmFooterLink() {
+        parentWindowHandle = getCurrentWindowHandle();
+        click(orangeHrmFooterLink);
+    }
+
+    public String switchToExternalTabAndGetTitle() {
+        switchToChildWindow(parentWindowHandle);
+        wait.until(ExpectedConditions.not(ExpectedConditions.titleIs("")));
+        return driver.getTitle();
+    }
+
+    public void returnToDashboardWindow() {
+        closeChildAndSwitchToParent(parentWindowHandle);
+    }
+
 }
