@@ -16,12 +16,13 @@ import org.testng.annotations.Parameters;
                 "stepDefinitions",
                 "hooks"
         },
-        plugin = {
-                "pretty",
-                "html:target/cucumber-report.html",
-                "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
-                "rerun:target/failed_scenarios.txt"
-        },
+        	plugin = {
+        		        "pretty",
+        		        "html:target/cucumber-report.html",
+        		        "json:target/cucumber.json",
+        		        "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
+        		        "rerun:target/failed_scenarios.txt"
+        		},
         tags = "@recent",
         monochrome = true
 )
