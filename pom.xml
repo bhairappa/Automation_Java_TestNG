@@ -57,12 +57,6 @@
             <version>${testng.version}</version>
             <scope>test</scope>
         </dependency>
-
-        <dependency>
-        	<groupId>com.Springboot_project</groupId>
-        	<artifactId>Inventory-Management-System</artifactId>
-        	<version>0.0.1-SNAPSHOT</version>
-        </dependency>
     </dependencies>
 
     <build>
