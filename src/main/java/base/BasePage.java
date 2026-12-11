@@ -2,6 +2,7 @@ package base;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,6 +11,7 @@ import java.util.Set;
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -156,27 +158,40 @@ public class BasePage {
     }
     
     // Reusable dynamic table reader for any page/table structure
-    protected List<Map<String, String>> getTableData(By headerLocator, By rowLocator, By cellLocator) {
-        List<WebElement> headers = getVisibleElements(headerLocator);
-        List<String> headerNames = new ArrayList<>();
-        for (WebElement header : headers) {
-            headerNames.add(header.getText().split("\\R")[0].trim());
-        }
+    public List<Map<String, String>> getTableData(By headerLocator, By rowLocator, By cellLocator) {
+        By spinner = By.cssSelector(".oxd-loading-spinner");
+        wait.until(ExpectedConditions.invisibilityOfElementLocated(spinner));
 
-        List<Map<String, String>> tableData = new ArrayList<>();
-        for (WebElement row : getVisibleElements(rowLocator)) {
-            List<WebElement> cells = row.findElements(cellLocator);
-            Map<String, String> rowMap = new LinkedHashMap<>();
+        for (int attempt = 0; attempt < 3; attempt++) {
+            try {
+                List<WebElement> headers = wait.until(
+                    ExpectedConditions.refreshed(ExpectedConditions.visibilityOfAllElementsLocatedBy(headerLocator))
+                );
+                List<WebElement> rows = wait.until(
+                    ExpectedConditions.refreshed(ExpectedConditions.visibilityOfAllElementsLocatedBy(rowLocator))
+                );
 
-            for (int i = 0; i < headerNames.size() && i < cells.size(); i++) {
-                String colName = headerNames.get(i);
-                if (!colName.isEmpty() && !colName.equalsIgnoreCase("Actions")) {
-                    rowMap.put(colName, cells.get(i).getText().trim());
+                List<Map<String, String>> tableData = new ArrayList<>();
+                List<String> headerNames = headers.stream()
+                    .map(h -> h.getText().trim())
+                    .toList();
+
+                for (WebElement row : rows) {
+                    List<WebElement> cells = row.findElements(cellLocator);
+                    Map<String, String> rowMap = new LinkedHashMap<>();
+                    for (int i = 0; i < Math.min(headerNames.size(), cells.size()); i++) {
+                        rowMap.put(headerNames.get(i), cells.get(i).getText().trim());
+                    }
+                    tableData.add(rowMap);
+                }
+                return tableData;
+            } catch (StaleElementReferenceException e) {
+                if (attempt == 2) {
+                    throw e;
                 }
             }
-            tableData.add(rowMap);
         }
-        return tableData;
+        return Collections.emptyList();
     }
     public String getCurrentWindowHandle() {
         return driver.getWindowHandle();
