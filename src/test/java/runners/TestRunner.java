@@ -23,7 +23,7 @@ import org.testng.annotations.Parameters;
         		        "com.aventstack.extentreports.cucumber.adapter.ExtentCucumberAdapter:",
         		        "rerun:target/failed_scenarios.txt"
         		},
-        tags = "@recent",
+        tags = "not @skip",
         monochrome = true
 )
 public class TestRunner extends AbstractTestNGCucumberTests {
