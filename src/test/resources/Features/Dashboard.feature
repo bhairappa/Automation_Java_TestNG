@@ -7,7 +7,7 @@ Feature: Dashboard content visible
     And dashboard widgets are displayed
     And actual names should match the expected names in assign leave
 
-@windowHandling @regression @recent @skip
+@windowHandling @regression @skip
   Scenario: Verify OrangeHRM external portal opens in a new tab and user can switch back to Dashboard
     Given user is logged in to OrangeHRM
     When User clicks on the "OrangeHRM, Inc" footer link
