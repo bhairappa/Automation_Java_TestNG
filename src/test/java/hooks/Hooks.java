@@ -7,9 +7,11 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 
 import io.cucumber.java.After;
+import io.cucumber.java.AfterAll;
 import io.cucumber.java.Before;
 import io.cucumber.java.Scenario;
 import utilities.DriverFactory;
+import utilities.ScenarioContext;
 
 public class Hooks {
 
@@ -34,6 +36,13 @@ public class Hooks {
             }
         } finally {
             DriverFactory.quitDriver();
+            ScenarioContext.clearCurrentThread();
         }
+    }
+
+    @AfterAll
+    public static void suiteCleanup() {
+        log.info("Employee IDs used across all parallel threads: {}",
+                ScenarioContext.getAllCreatedEmployeeIds());
     }
 }
